@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz - Mémoire & Concentration</title>
+<style>
+    body {
+        font-family: Arial;
+        background: linear-gradient(to right, #6dd5ed, #2193b0);
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+    .quiz-box {
+        background: rgba(0,0,0,0.3);
+        padding: 20px;
+        border-radius: 15px;
+        width: 60%;
+        margin: auto;
+    }
+    button {
+        display: block;
+        margin: 10px auto;
+        padding: 10px;
+        width: 80%;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    .correct { background: green; }
+    .wrong { background: red; }
+</style>
+</head>
+
+<body>
+
+<h1>🧠 Quiz : Mémoire & Concentration</h1>
+
+<div class="quiz-box">
+    <h2 id="question">Question ici</h2>
+    <div id="answers"></div>
+    <p id="score"></p>
+</div>
+
+<script>
+const quiz = [
+{
+    question: "Quelle vitamine est essentielle pour le cerveau ?",
+    answers: ["Vitamine C", "Vitamine B", "Vitamine D", "Vitamine K"],
+    correct: 1
+},
+{
+    question: "Quel minéral améliore la concentration ?",
+    answers: ["Calcium", "Magnésium", "Fer", "Sodium"],
+    correct: 1
+},
+{
+    question: "Quelle plante est connue pour stimuler la mémoire ?",
+    answers: ["Ginseng", "Menthe", "Camomille", "Thym"],
+    correct: 0
+},
+{
+    question: "Quel acide gras est important pour le cerveau ?",
+    answers: ["Oméga 3", "Oméga 6", "Oméga 9", "Acide palmitique"],
+    correct: 0
+}
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+    let q = quiz[current];
+    document.getElementById("question").innerText = q.question;
+    let answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+        let btn = document.createElement("button");
+        btn.innerText = answer;
+        btn.onclick = () => checkAnswer(index);
+        answersDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(index) {
+    let buttons = document.querySelectorAll("button");
+
+    if(index === quiz[current].correct) {
+        score++;
+        buttons[index].classList.add("correct");
+    } else {
+        buttons[index].classList.add("wrong");
+        buttons[quiz[current].correct].classList.add("correct");
+    }
+
+    setTimeout(() => {
+        current++;
+        if(current < quiz.length) {
+            loadQuestion();
+        } else {
+            document.querySelector(".quiz-box").innerHTML =
+            "<h2>🎉 Score final: " + score + "/" + quiz.length + "</h2>";
+        }
+    }, 1000);
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
